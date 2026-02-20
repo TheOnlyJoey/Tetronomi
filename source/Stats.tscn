@@ -1,291 +1,134 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene load_steps=5 format=2]
 
 [ext_resource path="res://Stats.gd" type="Script" id=1]
-[ext_resource path="res://fonts/Gamer.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://fonts/krona-one-latin-400-normal.ttf" type="DynamicFontData" id=2]
 
-[sub_resource type="DynamicFont" id=1]
-
-size = 20
-use_mipmaps = false
-use_filter = false
+[sub_resource type="DynamicFont" id=2]
+size = 24
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
 font_data = ExtResource( 2 )
-_sections_unfolded = [ "Font", "Settings" ]
 
-[node name="Stats" type="MarginContainer" index="0"]
+[sub_resource type="Theme" id=3]
+default_font = SubResource( 2 )
 
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-margin_left = -230.0
-margin_top = -10.0
-margin_right = -120.0
-margin_bottom = 200.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 0
-mouse_default_cursor_shape = 0
+[node name="Stats" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme = SubResource( 3 )
 script = ExtResource( 1 )
-_sections_unfolded = [ "Anchor", "Margin", "Size Flags" ]
 
-[node name="Clock" type="Timer" parent="." index="0"]
+[node name="Clock" type="Timer" parent="."]
 
-process_mode = 1
-wait_time = 1.0
-one_shot = false
-autostart = false
-
-[node name="VBC" type="VBoxContainer" parent="." index="1"]
-
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_left = 16.0
-margin_right = 94.0
-margin_bottom = 170.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 1
-mouse_default_cursor_shape = 0
+[node name="VBC" type="VBoxContainer" parent="."]
+margin_left = 270.0
+margin_top = 100.0
+margin_right = 426.0
+margin_bottom = 224.0
 size_flags_horizontal = 0
 size_flags_vertical = 0
 custom_constants/separation = 0
-alignment = 0
-_sections_unfolded = [ "Anchor", "Margin", "Size Flags", "custom_constants" ]
 
-[node name="Label" type="Label" parent="VBC" index="0"]
-
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_right = 78.0
-margin_bottom = 17.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="Label4" type="Label" parent="VBC"]
+margin_right = 156.0
+margin_bottom = 31.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
-text = "Score:"
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
-_sections_unfolded = [ "custom_fonts" ]
+text = "SPEED LV"
 
-[node name="Score" type="Label" parent="VBC" index="1"]
-
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_top = 17.0
-margin_right = 78.0
-margin_bottom = 34.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="Level" type="Label" parent="VBC"]
+margin_top = 31.0
+margin_right = 156.0
+margin_bottom = 62.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
 text = "0"
 align = 2
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
-_sections_unfolded = [ "custom_fonts" ]
 
-[node name="Label2" type="Label" parent="VBC" index="2"]
-
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_top = 34.0
-margin_right = 78.0
-margin_bottom = 51.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="Label5" type="Label" parent="VBC"]
+margin_top = 62.0
+margin_right = 156.0
+margin_bottom = 93.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
-text = "High score:"
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
-_sections_unfolded = [ "Anchor", "custom_fonts", "custom_styles" ]
+text = "LINES"
+align = 2
 
-[node name="HighScore" type="Label" parent="VBC" index="3"]
+[node name="GoalCont" type="HBoxContainer" parent="VBC"]
+margin_top = 93.0
+margin_right = 156.0
+margin_bottom = 124.0
+alignment = 2
 
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_top = 51.0
-margin_right = 78.0
-margin_bottom = 68.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="Goal" type="Label" parent="VBC/GoalCont"]
+margin_left = 76.0
+margin_right = 99.0
+margin_bottom = 31.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
 text = "0"
 align = 2
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
-_sections_unfolded = [ "custom_colors" ]
 
-[node name="Label3" type="Label" parent="VBC" index="4"]
-
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_top = 68.0
-margin_right = 78.0
-margin_bottom = 85.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="Divide" type="Label" parent="VBC/GoalCont"]
+margin_left = 107.0
+margin_right = 125.0
+margin_bottom = 31.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
-text = "Time"
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
+text = "/"
+align = 2
 
-[node name="Time" type="Label" parent="VBC" index="5"]
+[node name="GoalRem" type="Label" parent="VBC/GoalCont"]
+unique_name_in_owner = true
+margin_left = 133.0
+margin_right = 156.0
+margin_bottom = 31.0
+custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
+text = "0"
+align = 2
 
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_top = 85.0
-margin_right = 78.0
-margin_bottom = 102.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="VBC2" type="VBoxContainer" parent="."]
+margin_left = 800.0
+margin_top = 18.0
+margin_right = 918.0
+margin_bottom = 738.0
+
+[node name="Label3" type="Label" parent="VBC2"]
+margin_right = 207.0
+margin_bottom = 31.0
+custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
+text = "TIME"
+
+[node name="Time" type="Label" parent="VBC2"]
+margin_top = 39.0
+margin_right = 207.0
+margin_bottom = 70.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
 text = "0:00:00"
-align = 2
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
 
-[node name="Label4" type="Label" parent="VBC" index="6"]
-
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_top = 102.0
-margin_right = 78.0
-margin_bottom = 119.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="Label" type="Label" parent="VBC2"]
+margin_top = 78.0
+margin_right = 207.0
+margin_bottom = 109.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
-text = "Level:"
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
+text = "AREA SCORE"
 
-[node name="Level" type="Label" parent="VBC" index="7"]
-
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_top = 119.0
-margin_right = 78.0
-margin_bottom = 136.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="Score" type="Label" parent="VBC2"]
+margin_top = 117.0
+margin_right = 207.0
+margin_bottom = 148.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
 text = "0"
-align = 2
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
 
-[node name="Label5" type="Label" parent="VBC" index="8"]
-
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_top = 136.0
-margin_right = 78.0
-margin_bottom = 153.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="Label2" type="Label" parent="VBC2"]
+margin_top = 156.0
+margin_right = 207.0
+margin_bottom = 187.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
-text = "Goal:"
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
+text = "HIGH SCORE"
 
-[node name="Goal" type="Label" parent="VBC" index="9"]
-
-anchor_left = 0.0
-anchor_top = 0.0
-anchor_right = 0.0
-anchor_bottom = 0.0
-margin_left = -116.0
-margin_top = 205.0
-margin_right = -38.0
-margin_bottom = 222.0
-rect_pivot_offset = Vector2( 0, 0 )
-rect_clip_content = false
-mouse_filter = 2
-mouse_default_cursor_shape = 0
-size_flags_horizontal = 1
-size_flags_vertical = 4
-custom_fonts/font = SubResource( 1 )
+[node name="HighScore" type="Label" parent="VBC2"]
+margin_top = 195.0
+margin_right = 207.0
+margin_bottom = 226.0
 custom_colors/font_color = Color( 0.756214, 0.921978, 0.990234, 1 )
 text = "0"
-align = 2
-percent_visible = 1.0
-lines_skipped = 0
-max_lines_visible = -1
-_sections_unfolded = [ "custom_fonts" ]
 
 [connection signal="timeout" from="Clock" to="." method="_on_Clock_timeout"]
-
-

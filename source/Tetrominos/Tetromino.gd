@@ -5,73 +5,124 @@ const CLOCKWISE = -1
 const COUNTERCLOCKWISE = 1
 const DROP_MOVEMENT = Vector3(0, -1, 0)
 
+#export(enum) enum TYPE {}
+export(int, "I", "J", "L","O","S","T","Z") var TYPE
+#export Type = null
+
 var super_rotation_system = [
-    {
-        COUNTERCLOCKWISE: [
+	{
+		COUNTERCLOCKWISE: [
 			Vector3(0, 0, 0),
 			Vector3(1, 0, 0),
 			Vector3(1, 1, 0),
 			Vector3(0, -2, 0),
 			Vector3(1, -2, 0)
 		],
-        CLOCKWISE: [
+		CLOCKWISE: [
 			Vector3(0, 0, 0),
 			Vector3(-1, 0, 0),
 			Vector3(-1, 1, 0),
 			Vector3(0, -2, 0),
 			Vector3(-1, -2, 0)
 		],
-    },
-    {
-        COUNTERCLOCKWISE: [
+	},
+	{
+		COUNTERCLOCKWISE: [
 			Vector3(0, 0, 0),
 			Vector3(1, 0, 0),
 			Vector3(1, -1, 0),
 			Vector3(0, 2, 0),
 			Vector3(1, 2, 0)
 		],
-        CLOCKWISE: [
+		CLOCKWISE: [
 			Vector3(0, 0, 0),
 			Vector3(1, 0, 0),
 			Vector3(1, -1, 0),
 			Vector3(0, 2, 0),
 			Vector3(1, 2, 0)
 		],
-    },
-    {
-        COUNTERCLOCKWISE: [
+	},
+	{
+		COUNTERCLOCKWISE: [
 			Vector3(0, 0, 0),
 			Vector3(-1, 0, 0),
 			Vector3(-1, 1, 0),
 			Vector3(0, -2, 0),
 			Vector3(-1, -2, 0)
 		],
-        CLOCKWISE: [
+		CLOCKWISE: [
 			Vector3(0, 0, 0),
 			Vector3(1, 0, 0),
 			Vector3(1, 1, 0),
 			Vector3(0, -2, 0),
 			Vector3(1, -2, 0)
 		],
-    },
-    {
-        COUNTERCLOCKWISE: [
+	},
+	{
+		COUNTERCLOCKWISE: [
 			Vector3(0, 0, 0),
 			Vector3(-1, 0, 0),
 			Vector3(-1, -1, 0),
 			Vector3(0, 2, 0),
 			Vector3(-1, 2, 0)
 		],
-        CLOCKWISE: [
+		CLOCKWISE: [
 			Vector3(0, 0, 0),
 			Vector3(-1, 0, 0),
 			Vector3(-1, -1, 0),
 			Vector3(0, -2, 0),
 			Vector3(-1, 2, 0)
 		]
-    }
+	}
 ]
 
+#Tetromino Colors
+#Line: Cyan: 
+var ColI = Color8(0, 240, 240)
+#J Block: Blue: 
+var ColJ = Color8(0, 0, 240)
+#L Block: Orange: 
+var ColL = Color8(221, 164, 34)
+#O Block: Yellow: 
+var ColO = Color8(241, 239, 47)
+#var ColO = Color(0.98,0.97,0.1)
+#S Block: Green: 
+var ColS = Color8(138, 234, 40)
+#T Block: Purple: 
+var ColT = Color8(136, 44, 237)
+#Z ColZ: Red: 
+var ColZ = Color8(207, 54, 22)
+
+func set_color():
+	var m = minoes[0].get_child(0).mesh.surface_get_material(0).duplicate() 
+	match(TYPE):
+		0:
+			m.albedo_color = ColI
+			m.emission = ColI
+		1:
+			m.albedo_color = ColJ
+			m.emission = ColJ
+		2:
+			m.albedo_color = ColL
+			m.emission = ColL
+		3:
+			m.albedo_color = ColO
+			m.emission = ColO
+		4:
+			m.albedo_color = ColS
+			m.emission = ColS
+		5:
+			m.albedo_color = ColT
+			m.emission = ColT
+		6:
+			m.albedo_color = ColZ
+			m.emission = ColZ
+	
+	for mino in minoes:
+		mino.get_child(0).set_material_override(m)
+	for gh in ghost.get_children():
+		gh.get_child(0).set_material_override(m)
+	
 var minoes = []
 var orientation = 0
 var rotation_point_5_used = false
@@ -86,6 +137,8 @@ func _ready():
 	grid_map = get_node("../Matrix/GridMap")
 	lock_delay = get_node("../LockDelay")
 	ghost = get_node("../Ghost")
+	print(name)
+	set_color()
 	
 func set_translations(translations):
 	for i in range(NB_MINOES):

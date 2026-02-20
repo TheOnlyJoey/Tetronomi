@@ -27,6 +27,9 @@ var autoshift_action
 
 var playing = false
 
+var game_mode = 1
+var cleared = 0
+
 func _ready():
 	randomize()
 
@@ -36,16 +39,31 @@ func new_game(level):
 	autoshift_action = ""
 	$LockDelay.wait_time = 0.5
 	$MidiPlayer.position = 0
-	$Stats.new_game(level)
+	game_mode = 0
+	$Stats.new_game(level, 0)
 	new_piece()
 	resume()
-	
+
+func new_40_game(level):
+	$Start.visible = false
+	$Stats.get_node("%GoalRem").text = "40"
+	cleared = 0
+	next_piece = random_piece()
+	autoshift_action = ""
+	$LockDelay.wait_time = 0.5
+	$MidiPlayer.position = 0
+	game_mode = 1
+	$Stats.new_game(level, 1)
+	new_piece()
+	resume()
+
 func new_piece():
 	current_piece = next_piece
 	current_piece.translation = $Matrix/Position3D.translation
 	current_piece.move_ghost()
 	next_piece = random_piece()
-	next_piece.translation = $Next/Position3D.translation
+	current_piece.set_color()
+	next_piece.global_position = $Next/Position3D.global_position
 	if $Matrix/GridMap.possible_positions(current_piece.get_translations(), THERE):
 		$DropTimer.start()
 		current_piece_held = false
@@ -71,6 +89,9 @@ func new_level(level):
 		$LockDelay.wait_time = 0.5 * pow(0.9, level-15)
 
 func _unhandled_input(event):
+	#if event is InputEventJoypadButton:
+	#	print(event.button_index)
+#	if event is InputEventKey:
 	if event.is_action_pressed("pause"):
 		if playing:
 			pause($controls_ui)
@@ -90,12 +111,15 @@ func _unhandled_input(event):
 			hard_drop()
 		if event.is_action_pressed("rotate_clockwise"):
 			current_piece.turn(Tetromino.CLOCKWISE)
+			$SFX/rotate.play()
 		if event.is_action_pressed("rotate_counterclockwise"):
 			current_piece.turn(Tetromino.COUNTERCLOCKWISE)
+			$SFX/rotate.play()
 		if event.is_action_pressed("hold"):
 			hold()
 			
 func process_new_action(event):
+	#if event is InputEventKey:
 	for action in movements:
 		if action != autoshift_action and event.is_action_pressed(action):
 			$AutoShiftTimer.stop()
@@ -117,8 +141,18 @@ func process_autoshift():
 	var moved = current_piece.move(movements[autoshift_action])
 	if moved and (autoshift_action == "soft_drop"):
 		$Stats.piece_dropped(1)
+	if not moved:
+		if "left" in autoshift_action:
+			$Camera/Anims.play("LeftSmall")
+			$SFX/impact.play()
+		if "right" in autoshift_action:
+			$Camera/Anims.play("RightSmall")
+			$SFX/impact.play()
+	else:
+		$SFX/move.play()
 
 func hard_drop():
+	$Camera/Anims.play("Drop")
 	var score = 0
 	while current_piece.move(movements["soft_drop"]):
 		score += 2
@@ -129,7 +163,8 @@ func hard_drop():
 	$Matrix/DropTrail.visible = true
 	$Matrix/DropTrail/Delay.start()
 	$LockDelay.stop()
-	lock()
+	if (!lock()): #is line cleared
+		$SFX/harddrop.play()
 
 func _on_DropTrailDelay_timeout():
 	$Matrix/DropTrail.visible = false
@@ -142,16 +177,25 @@ func _on_LockDelay_timeout():
 		lock()
 
 func lock():
+	var ret = false
 	if $Matrix/GridMap.lock(current_piece):
 		var t_spin = current_piece.t_spin()
 		var lines_cleared = $Matrix/GridMap.clear_lines()
-		$Stats.piece_locked(lines_cleared, t_spin)
+		cleared += lines_cleared
+		$Stats.piece_locked(lines_cleared, t_spin, game_mode, cleared)
 		if lines_cleared or t_spin:
-			$MidiPlayer.piece_locked(lines_cleared)
+			#$MidiPlayer.piece_locked(lines_cleared)
+			$SFX/clearline.play()
+			ret = true
 		remove_child(current_piece)
 		new_piece()
 	else:
 		game_over()
+		
+	if (game_mode == 1):
+		if (cleared >= 40):
+			game_over()
+	return ret
 
 func hold():
 	if not current_piece_held:
@@ -161,19 +205,21 @@ func hold():
 		held_piece = swap
 		for mino in held_piece.minoes:
 			mino.get_node("LockingMesh").visible = false
-		held_piece.translation = $Hold/Position3D.translation
+		held_piece.global_position = $Hold/Position3D.global_position
 		if current_piece:
 			current_piece.translation = $Matrix/Position3D.translation
+			current_piece.set_color()
 			current_piece.move_ghost()
 		else:
 			new_piece()
+		$SFX/hold.play()
 		
 func resume():
 	playing = true
 	$DropTimer.start()
 	$Stats.time = OS.get_system_time_secs() - $Stats.time
 	$Stats/Clock.start()
-	$MidiPlayer.resume()
+	#$MidiPlayer.resume()
 	$controls_ui.visible = false
 	$Stats.visible = true
 	$Matrix.visible = true

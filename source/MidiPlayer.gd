@@ -41,13 +41,13 @@ func piece_locked(lines):
 	if lines == Tetromino.NB_MINOES:
 		for channel in LINE_CLEAR_CHANNELS:
 			channel_status[channel].vomume = 127
-		$LineCLearTimer.wait_time = 0.86
+		$LineClearTimer.wait_time = 0.86
 	else:
 		for channel in LINE_CLEAR_CHANNELS:
 			channel_status[channel].vomume = 100
-		$LineCLearTimer.wait_time = 0.43
+		$LineClearTimer.wait_time = 0.43
 	unmute_channels(LINE_CLEAR_CHANNELS)
-	$LineCLearTimer.start()
+	$LineClearTimer.start()
 
 func _on_LineCLearTimer_timeout():
 	mute_channels(LINE_CLEAR_CHANNELS)

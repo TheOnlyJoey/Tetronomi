@@ -1,5 +1,5 @@
 extends "Tetromino.gd"
-    
+	
 const T_SLOT = [
 	Vector3(-1, 1, 0),
 	Vector3(1, 1, 0),

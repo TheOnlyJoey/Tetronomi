@@ -1,23 +1,109 @@
-[gd_scene load_steps=22 format=2]
+[gd_scene load_steps=38 format=2]
 
 [ext_resource path="res://Environment.tres" type="Environment" id=1]
 [ext_resource path="res://Main.gd" type="Script" id=2]
-[ext_resource path="res://aperture-vintage-472251-unsplash.jpg" type="Texture" id=3]
+[ext_resource path="res://spaceback3.jpg" type="Texture" id=3]
 [ext_resource path="res://Tetrominos/Mino/MinoLibrary.tres" type="MeshLibrary" id=4]
 [ext_resource path="res://GridMap.gd" type="Script" id=5]
 [ext_resource path="res://Tetrominos/Mino/drop_trail.png" type="Texture" id=6]
 [ext_resource path="res://midi/MidiPlayer.tscn" type="PackedScene" id=7]
 [ext_resource path="res://MidiPlayer.gd" type="Script" id=8]
 [ext_resource path="res://FlashText.gd" type="Script" id=9]
-[ext_resource path="res://fonts/525-ROUN.TTF" type="DynamicFontData" id=10]
+[ext_resource path="res://fonts/varela-round-latin-400-normal.ttf" type="DynamicFontData" id=10]
 [ext_resource path="res://Stats.tscn" type="PackedScene" id=11]
 [ext_resource path="res://controls.tscn" type="PackedScene" id=12]
 [ext_resource path="res://Start.tscn" type="PackedScene" id=13]
 [ext_resource path="res://fonts/Gamer.ttf" type="DynamicFontData" id=14]
 [ext_resource path="res://Tetrominos/Ghost.tscn" type="PackedScene" id=15]
+[ext_resource path="res://TECref.png" type="Texture" id=16]
+[ext_resource path="res://Zone.tscn" type="PackedScene" id=17]
+[ext_resource path="res://SFX/Tetoris.ogg" type="AudioStream" id=18]
+[ext_resource path="res://SFX/ps3tris/hold.ogg" type="AudioStream" id=19]
+[ext_resource path="res://SFX/ps3tris/harddrop.ogg" type="AudioStream" id=20]
+[ext_resource path="res://SFX/ps3tris/rotate.ogg" type="AudioStream" id=21]
+[ext_resource path="res://SFX/ps3tris/move.ogg" type="AudioStream" id=22]
+[ext_resource path="res://SFX/ps3tris/clearline.ogg" type="AudioStream" id=23]
+[ext_resource path="res://SFX/ps3tris/impact.ogg" type="AudioStream" id=24]
+
+[sub_resource type="Animation" id=11]
+resource_name = "Drop"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:translation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 4.5, 8.5, 20 ), Vector3( 4.5, 8.8, 20 ), Vector3( 4.5, 8.5, 20 ) ]
+}
+
+[sub_resource type="Animation" id=9]
+resource_name = "Idle"
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( 4.5, 8.5, 20 ) ]
+}
+
+[sub_resource type="Animation" id=12]
+resource_name = "LeftSmall"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:translation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 4.5, 8.5, 20 ), Vector3( 4.7, 8.5, 20 ), Vector3( 4.5, 8.5, 20 ) ]
+}
+
+[sub_resource type="Animation" id=10]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:translation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector3( 4.5, 8.5, 20 ) ]
+}
+
+[sub_resource type="Animation" id=13]
+resource_name = "RightSmall"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:translation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.5 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector3( 4.5, 8.5, 20 ), Vector3( 4.3, 8.5, 20 ), Vector3( 4.5, 8.5, 20 ) ]
+}
 
 [sub_resource type="SpatialMaterial" id=1]
-
 flags_transparent = true
 params_blend_mode = 1
 albedo_color = Color( 0.601563, 0.775878, 1, 0.00784314 )
@@ -27,22 +113,18 @@ proximity_fade_enable = true
 proximity_fade_distance = 1.0
 
 [sub_resource type="CubeMesh" id=2]
-
 material = SubResource( 1 )
 size = Vector3( 1, 1, 1 )
 
 [sub_resource type="CubeMesh" id=3]
-
 material = SubResource( 1 )
 size = Vector3( 1, 1, 1 )
 
 [sub_resource type="DynamicFont" id=4]
-
 size = 50
 font_data = ExtResource( 10 )
 
 [sub_resource type="Animation" id=5]
-
 resource_name = "Flash"
 tracks/0/type = "value"
 tracks/0/path = NodePath("Label:custom_fonts/font:size")
@@ -82,27 +164,46 @@ tracks/2/keys = {
 }
 
 [sub_resource type="DynamicFont" id=6]
-
 size = 20
 extra_spacing_bottom = 5
 font_data = ExtResource( 14 )
+
+[sub_resource type="CubeMesh" id=7]
+size = Vector3( 10, 10, 2 )
+
+[sub_resource type="SpatialMaterial" id=8]
+flags_transparent = true
+params_blend_mode = 1
+albedo_color = Color( 1, 1, 1, 0.0156863 )
+emission_enabled = true
+emission = Color( 1, 1, 1, 1 )
+emission_energy = 1.1
+emission_operator = 0
+emission_on_uv2 = false
 
 [node name="Main" type="WorldEnvironment"]
 environment = ExtResource( 1 )
 script = ExtResource( 2 )
 
 [node name="Background" type="Sprite3D" parent="."]
-transform = Transform( 12.8, 0, 0, 0, 8.53, 0, 0, 0, 1, 4.5, 28.8, -34 )
+transform = Transform( 12.8, 0, 0, 0, 8.53, 0, 0, 0, 1, 4.5, 28.8, -45.1501 )
 modulate = Color( 0.334808, 0.343253, 0.359375, 0 )
 transparent = false
 double_sided = false
 texture = ExtResource( 3 )
 
 [node name="Camera" type="Camera" parent="."]
-transform = Transform( 1, 0, 0, 0, 0.939693, -0.34202, 0, 0.34202, 0.939693, 4.5, 2, 19 )
+transform = Transform( 1, 0, 0, 0, 0.999391, -0.0348995, 0, 0.0348995, 0.999391, 4.5, 8.5, 20 )
 current = true
 fov = 60.3
 far = 500.0
+
+[node name="Anims" type="AnimationPlayer" parent="Camera"]
+anims/Drop = SubResource( 11 )
+anims/Idle = SubResource( 9 )
+anims/LeftSmall = SubResource( 12 )
+anims/RESET = SubResource( 10 )
+anims/RightSmall = SubResource( 13 )
 
 [node name="DirectionalLight" type="DirectionalLight" parent="."]
 transform = Transform( 0.332668, 0.771982, -0.541642, 0.579657, 0.285656, 0.763151, 0.743861, -0.567843, -0.352456, 5, 30, 0 )
@@ -112,7 +213,6 @@ light_energy = 3.0
 transform = Transform( 10, 0, 0, 0, 20, 0, 0, 0, 1, 4.5, 9.5, 0 )
 visible = false
 mesh = SubResource( 2 )
-material/0 = null
 
 [node name="GridMap" type="GridMap" parent="Matrix"]
 transform = Transform( 0.1, 0, 0, 0, 0.05, 0, 0, 0, 1, -0.45, -0.475, 0 )
@@ -121,9 +221,6 @@ cell_size = Vector3( 1, 1, 1 )
 cell_center_x = false
 cell_center_y = false
 cell_center_z = false
-data = {
-"cells": PoolIntArray(  )
-}
 script = ExtResource( 5 )
 __meta__ = {
 "_editor_clip_": 1,
@@ -134,7 +231,6 @@ __meta__ = {
 transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 20, 0 )
 
 [node name="DropTrail" type="Spatial" parent="Matrix"]
-editor/display_folded = true
 transform = Transform( 0.1, 0, 0, 0, 0.05, 0, 0, 0, 1, -0.45, -0.475, 0 )
 visible = false
 
@@ -174,22 +270,30 @@ wait_time = 0.06
 one_shot = true
 
 [node name="Hold" type="MeshInstance" parent="."]
-transform = Transform( 7, 0, 0, 0, 7, 0, 0, 0, 1, -5, 16, 0 )
+transform = Transform( 4, 0, 0, 0, 4, 0, 0, 0, 0.571, -3, 17, 0 )
 visible = false
 mesh = SubResource( 3 )
-material/0 = null
 
 [node name="Position3D" type="Position3D" parent="Hold"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 16, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0 )
+
+[node name="Spot" type="OmniLight" parent="Hold"]
+transform = Transform( -0.142857, 0, -1.78414e-09, 0, 0.142857, 0, 1.2489e-08, 0, -1, 0, 0, -1.87636 )
+light_energy = 12.0
+light_specular = 20.0
 
 [node name="Next" type="MeshInstance" parent="."]
-transform = Transform( 7, 0, 0, 0, 7, 0, 0, 0, 1, 14, 16, 0 )
+transform = Transform( 4, 0, 0, 0, 4, 0, 0, 0, 0.571, 12, 17, 0 )
 visible = false
 mesh = SubResource( 3 )
-material/0 = null
 
 [node name="Position3D" type="Position3D" parent="Next"]
-transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 16, 0 )
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0 )
+
+[node name="Spot2" type="OmniLight" parent="Next"]
+transform = Transform( -0.142857, 0, -1.78414e-09, 0, 0.142857, 0, 1.2489e-08, 0, -1, 0, 0, -1.876 )
+light_energy = 12.0
+light_specular = 20.0
 
 [node name="DropTimer" type="Timer" parent="."]
 
@@ -198,21 +302,20 @@ wait_time = 0.5
 one_shot = true
 
 [node name="AutoShiftDelay" type="Timer" parent="."]
-wait_time = 0.2
+wait_time = 0.167
 one_shot = true
 
 [node name="AutoShiftTimer" type="Timer" parent="."]
-wait_time = 0.03
+wait_time = 0.033
 
 [node name="MidiPlayer" parent="." instance=ExtResource( 7 )]
-editor/display_folded = true
 script = ExtResource( 8 )
 file = "res://midi/music-a-dance-remix-.mid"
 volume_db = -24
 loop = true
 soundfont = "res://midi/TimGM6mb.sf2"
 
-[node name="LineCLearTimer" type="Timer" parent="MidiPlayer"]
+[node name="LineClearTimer" type="Timer" parent="MidiPlayer"]
 wait_time = 1.41
 one_shot = true
 
@@ -231,8 +334,8 @@ script = ExtResource( 9 )
 margin_top = -100.0
 margin_right = 500.0
 margin_bottom = 400.0
-custom_fonts/font = SubResource( 4 )
 custom_colors/font_color = Color( 0.445404, 0.710476, 0.820313, 0 )
+custom_fonts/font = SubResource( 4 )
 align = 1
 valign = 1
 
@@ -240,14 +343,11 @@ valign = 1
 anims/Flash = SubResource( 5 )
 
 [node name="Stats" parent="." instance=ExtResource( 11 )]
-visible = false
-anchor_left = 0.0
 anchor_top = 1.0
 anchor_right = 0.0
-anchor_bottom = 1.0
 margin_left = 30.0
-margin_top = -220.0
-margin_right = 140.0
+margin_top = -297.0
+margin_right = 166.0
 margin_bottom = -25.0
 
 [node name="controls_ui" parent="." instance=ExtResource( 12 )]
@@ -265,21 +365,78 @@ margin_left = -170.0
 margin_top = -90.0
 margin_right = -45.0
 margin_bottom = -50.0
-custom_fonts/font = SubResource( 6 )
 custom_colors/font_color = Color( 1, 1, 1, 1 )
+custom_fonts/font = SubResource( 6 )
 text = "play again"
 
 [node name="Ghost" parent="." instance=ExtResource( 15 )]
 visible = false
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform( 3.2, 0, 0, 0, 3.2, 0, 0, 0, 3.2, 4.6, 10, 0 )
+visible = false
+texture = ExtResource( 16 )
+
+[node name="MeshInstance" type="MeshInstance" parent="."]
+transform = Transform( 1, 0, 0, 0, 3.4367, 0, 0, 0, 1, 4.5, 9.89, -1.769 )
+visible = false
+mesh = SubResource( 7 )
+material/0 = SubResource( 8 )
+
+[node name="DirectionalLight2" type="DirectionalLight" parent="."]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.0521, -4.74487 )
+light_energy = 0.02
+light_specular = 0.4
+
+[node name="Zone" parent="." instance=ExtResource( 17 )]
+transform = Transform( 1, 0, 0, 0, 1, 0, 0, 0, 1, -3.06376, 5.96116, 0 )
+
+[node name="BGM" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 18 )
+volume_db = -10.0
+autoplay = true
+
+[node name="SFX" type="Node" parent="."]
+
+[node name="harddrop" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 20 )
+bus = "SFX"
+
+[node name="hold" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 19 )
+bus = "SFX"
+
+[node name="spin" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 19 )
+bus = "SFX"
+
+[node name="rotate" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 21 )
+bus = "SFX"
+
+[node name="move" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 22 )
+bus = "SFX"
+
+[node name="clearline" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 23 )
+volume_db = -5.0
+bus = "SFX"
+
+[node name="impact" type="AudioStreamPlayer" parent="SFX"]
+stream = ExtResource( 24 )
+volume_db = -5.0
+bus = "SFX"
 
 [connection signal="timeout" from="Matrix/DropTrail/Delay" to="." method="_on_DropTrailDelay_timeout"]
 [connection signal="timeout" from="DropTimer" to="." method="_on_DropTimer_timeout"]
 [connection signal="timeout" from="LockDelay" to="." method="_on_LockDelay_timeout"]
 [connection signal="timeout" from="AutoShiftDelay" to="." method="_on_AutoShiftDelay_timeout"]
 [connection signal="timeout" from="AutoShiftTimer" to="." method="_on_AutoShiftTimer_timeout"]
-[connection signal="timeout" from="MidiPlayer/LineCLearTimer" to="MidiPlayer" method="_on_LineCLearTimer_timeout"]
+[connection signal="timeout" from="MidiPlayer/LineClearTimer" to="MidiPlayer" method="_on_LineCLearTimer_timeout"]
 [connection signal="animation_finished" from="FlashText/AnimationPlayer" to="FlashText" method="_on_AnimationPlayer_animation_finished"]
 [connection signal="flash_text" from="Stats" to="FlashText" method="print"]
 [connection signal="level_up" from="Stats" to="." method="new_level"]
 [connection signal="start" from="Start" to="." method="new_game"]
+[connection signal="start40" from="Start" to="." method="new_40_game"]
 [connection signal="pressed" from="ReplayButton" to="." method="_on_ReplayButton_pressed"]

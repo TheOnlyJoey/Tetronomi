@@ -90,15 +90,21 @@ func _ready():
 		var input_event = InputMap.get_action_list(action)[0]
 		# See note at the beginning of the script
 		var button = get_node("bindings").get_node(action).get_node("Button")
-		button.text = OS.get_scancode_string(input_event.scancode)
-		button.connect("pressed", self, "wait_for_input", [action])
+		if ("button_index" in input_event):
+			pass
+		else:
+			button.text = OS.get_scancode_string(input_event.scancode)
+			button.connect("pressed", self, "wait_for_input", [action])
 		
 	hint_text()
 
 func hint_text():
 	var input_event = InputMap.get_action_list("pause")[0]
-	var scancode = OS.get_scancode_string(input_event.scancode)
-	$hint.text = "Press ["+ scancode + "] to resume\nor click on a button to change key assignment"
+	if ("button_index" in input_event):
+		pass
+	else:
+		var scancode = OS.get_scancode_string(input_event.scancode)
+		$hint.text = "Press ["+ scancode + "] to resume\nor click on a button to change key assignment"
 	
 	# Do not start processing input until a button is pressed
 	set_process_input(false)
