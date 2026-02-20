@@ -1,0 +1,63 @@
+bell.wav is damage_alert.ogg (since there's no other equivalent)
+
+all next piece .wavs replace the .oggs
+
+go.wav is rsg_go.ogg
+OCHI01.wav replaces garbagerise.ogg instead of SEB_fall.wav (it just feels better tbh)
+SEB_prehold.wav replaces hold.ogg (actual SEB_hold.wav doesn`t fit and i think is unused)
+SEB_disappear.wav is clearline.ogg
+SEB_prerotate.wav is spin.ogg
+[ SEB_instal.wav is hit.ogg ]
+SEB_fixa.wav is harddrop.ogg and 	secchi01.wav is floor.ogg (since tetr.io has two sound effects for but tgm has two dupli)
+SEB_fall.wav is damage_large medium small.ogg
+SEB_item.wav is mission_free.ogg
+SEB_platinum.wav is offset.ogg (for now ~~unless~~)
+[OK SO THIS ENTIRE AREA IS *FUCKED* BECAUSE HIT.OGG WON"T STOP *FUCKING* PLAYING SO I GUESS I"LL HAVE TO LEAVE IT OUT FOR NOW FFS]
+
+SEP_ready and SEP_go.wav are countdown1 and go.ogg (not using "ready.wav and go.wav bc they lq)
+SEP_timecount.wav is countdown2 3 4 and 5.ogg and timer1.ogg
+SEP_lankup.wav is allclear.ogg and levelup.ogg(and might be a few others hirsh delete this if true)
+SEP_atack.wav is garbage_out_large.ogg
+SEP_LaserReduction.wav is detonate1.ogg
+SEP_cool.wav is btb_1 2 and 3.ogg
+SEP_tetris.wav can be applause.ogg 
+SEP_t_spin.wav is clearspin.ogg
+SEP_combo.wav is all the combo_()_power.oggs
+SEP_levelchange.wav is level1 10 100 500.ogg
+SEP_gameclear.wav is finish.ogg (like the other soundpack :woomy:)
+SEP_gameover.wav is gameover.ogg
+SEP_stageskip.wav is detonate2.ogg
+SEP_intrusion.wav is shatter.ogg
+SEP_stage_timeover.wav is timer2.ogg
+SEP_lasershot.wav is garbage_in_large.ogg
+
+SEI_class.wav is mission_ogg
+SEI_cion.wav is personalbest.ogg
+SEI_data_error.wav is finessefault.ogg
+SEI_mode_ok, SEI_name_ok, SEI_data_ok and SEI_vs_ok.wav are menuhit1 menuhit2 menuhit3 and menuconfirm.ogg
+SEI_roll.wav is menuback.ogg (it sounds similar)
+SEI_data_error.wav is no.ogg (could have some other use)
+SEI_vs_select.wav is menuclick.ogg and btb_break.ogg
+SEI_name_select.wav is menuhover.ogg
+
+x_jingle.wav is worldrecord.ogg (i think this se is unused lol)
+
+things to remove to "maintain accuracy" (this'll only change stuff found throughout both 1p/2p)
+--this doesn't necessarily remove *all* board/related things osk added to tetr.io--:
+sidehit.ogg DONE
+softdrop.ogg DONE
+rotate.ogg DONE
+move.ogg DONE
+
+THINGS TO DO IN AUDACITY:
+
+--combine s_hakushu.wav and SEB_disappear.wav to make clearquad.ogg DONE
+--combine SEP_tetris.wav with KIE02.wav for clearbtb.wav DONE
+--loop silen.wav 3 times to go with hyperalert.ogg DONE
+
+misc stuff i added
+SEP_firecracker1 2 3.wav are thunder234.ogg (this might change tho)
+SEP_navi.wav is ribbon_on.ogg
+SEP_time_reduction.wav is death.ogg
+SEP_time_increase.wav is elim.ogg
+these are all iffy

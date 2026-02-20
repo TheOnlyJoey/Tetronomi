@@ -106,8 +106,8 @@ func _init_track( ):
 
 	for track in self.smf_data.tracks:
 		self.track_status.events += track.events
-	if 1 < self.smf_data.tracks.size( ):
-		self.track_status.events.sort_custom( TrackSorter, "sort" )
+	#if 1 < self.smf_data.tracks.size( ):
+	#	self.track_status.events.sort_custom( TrackSorter, "sort" )
 	self.last_position = self.track_status.events[len(self.track_status.events)-1].time
 
 """
